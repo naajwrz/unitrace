@@ -1,0 +1,367 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+:root {
+    font-family: var(--font-sans);
+    color: #17241d;
+    background: #092219;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+.auth-page {
+    min-height: 100vh;
+}
+
+.auth-shell {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    overflow: hidden;
+    padding: 48px 20px 34px;
+    background:
+        radial-gradient(ellipse at 50% 105%, rgb(32 98 57 / 70%), transparent 48%),
+        radial-gradient(ellipse at 8% 0%, rgb(24 63 45 / 45%), transparent 45%),
+        linear-gradient(125deg, #071b15 0%, #0c281e 54%, #071a14 100%);
+}
+
+.auth-landscape {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: rgb(171 203 172 / 15%);
+}
+
+.auth-content {
+    width: min(100%, 430px);
+    text-align: center;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    color: #f5f8ee;
+    text-decoration: none;
+}
+
+.brand-mark {
+    display: inline-grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 9px;
+    color: #8ac54e;
+    background: #152f22;
+}
+
+.brand-mark svg {
+    width: 29px;
+    height: 29px;
+}
+
+.brand-name {
+    font-size: 23px;
+    font-weight: 750;
+    letter-spacing: -.8px;
+}
+
+.brand-caption {
+    margin: 8px 0 21px;
+    color: #bdc9bc;
+    font-size: 11px;
+    letter-spacing: .12px;
+}
+
+.login-card,
+.dashboard-card {
+    padding: 30px 34px 25px;
+    border: 1px solid rgb(255 255 255 / 54%);
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 22px 70px rgb(0 0 0 / 29%);
+    text-align: left;
+}
+
+.card-heading {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.card-heading h1,
+.dashboard-message h1 {
+    margin: 0;
+    color: #18251e;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -.45px;
+}
+
+.card-heading p {
+    margin: 7px 0 0;
+    color: #758078;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.form-alert {
+    margin-bottom: 15px;
+    padding: 10px 12px;
+    border: 1px solid #f1c7c3;
+    border-radius: 7px;
+    color: #a12e26;
+    background: #fff4f2;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.login-form {
+    display: grid;
+    gap: 15px;
+}
+
+.form-field {
+    display: grid;
+    gap: 6px;
+}
+
+.form-field label {
+    color: #27342c;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.form-field label span {
+    color: #b84c3d;
+}
+
+.form-field input {
+    width: 100%;
+    height: 43px;
+    padding: 0 12px;
+    border: 1px solid #dfe5df;
+    border-radius: 7px;
+    outline: none;
+    color: #17241d;
+    background: #fff;
+    font-size: 13px;
+    transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+.form-field input::placeholder {
+    color: #a5ada6;
+}
+
+.form-field input:focus {
+    border-color: #3c825d;
+    box-shadow: 0 0 0 3px rgb(60 130 93 / 13%);
+}
+
+.form-field input[aria-invalid="true"] {
+    border-color: #c85c50;
+}
+
+.field-error {
+    color: #a12e26;
+    font-size: 11px;
+}
+
+.form-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: -1px;
+}
+
+.remember-option {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 7px;
+    color: #626d65;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.remember-option input {
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    accent-color: #16533a;
+}
+
+.help-text {
+    color: #68756c;
+    font-size: 10px;
+    text-align: right;
+}
+
+.submit-button {
+    display: inline-flex;
+    width: 100%;
+    min-height: 43px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 7px;
+    color: #fff;
+    background: #12543a;
+    box-shadow: 0 3px 8px rgb(18 84 58 / 16%);
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background .16s ease, transform .16s ease, box-shadow .16s ease;
+}
+
+.submit-button:hover {
+    background: #0e4630;
+    box-shadow: 0 5px 13px rgb(18 84 58 / 22%);
+}
+
+.submit-button:active {
+    transform: translateY(1px);
+}
+
+.submit-button:focus-visible,
+.brand:focus-visible {
+    outline: 3px solid #8ac54e;
+    outline-offset: 3px;
+}
+
+.account-note {
+    margin: 16px 0 0;
+    padding-top: 15px;
+    border-top: 1px solid #edf0ec;
+    color: #6d776f;
+    font-size: 11px;
+    text-align: center;
+}
+
+.auth-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 19px;
+    color: #c2cec1;
+    font-size: 10px;
+}
+
+.footer-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #8ac54e;
+}
+
+.dashboard-card {
+    width: min(100%, 430px);
+    text-align: center;
+}
+
+.dashboard-card .brand {
+    color: #18251e;
+}
+
+.dashboard-card .brand-caption {
+    color: #758078;
+}
+
+.dashboard-message {
+    margin: 30px 0 24px;
+    text-align: center;
+}
+
+.success-mark {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    color: #17613e;
+    background: #e8f4ec;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.dashboard-message p {
+    margin: 10px 0 0;
+    color: #667169;
+    font-size: 14px;
+}
+
+.dashboard-message .dashboard-email {
+    margin-top: 4px;
+    color: #8a938c;
+    font-size: 12px;
+}
+
+@media (max-width: 480px) {
+    .auth-shell {
+        padding: 32px 16px 24px;
+    }
+
+    .login-card,
+    .dashboard-card {
+        padding: 26px 22px 22px;
+    }
+
+    .form-options {
+        align-items: flex-start;
+    }
+
+    .help-text {
+        max-width: 190px;
+    }
+}
+
+@media (max-height: 640px) {
+    .auth-shell {
+        place-items: start center;
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding-top: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
