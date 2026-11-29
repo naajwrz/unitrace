@@ -71,30 +71,14 @@ input {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 9px;
-    color: #f5f8ee;
     text-decoration: none;
 }
 
-.brand-mark {
-    display: inline-grid;
-    width: 34px;
-    height: 34px;
-    place-items: center;
-    border-radius: 9px;
-    color: #8ac54e;
-    background: #152f22;
-}
-
-.brand-mark svg {
-    width: 29px;
-    height: 29px;
-}
-
-.brand-name {
-    font-size: 23px;
-    font-weight: 750;
-    letter-spacing: -.8px;
+.brand-logo {
+    display: block;
+    width: min(250px, 72vw);
+    height: auto;
+    border-radius: 4px;
 }
 
 .brand-caption {
@@ -289,10 +273,6 @@ input {
 .dashboard-card {
     width: min(100%, 430px);
     text-align: center;
-}
-
-.dashboard-card .brand {
-    color: #18251e;
 }
 
 .dashboard-card .brand-caption {

@@ -67,7 +67,7 @@ class AuthenticationTest extends TestCase
         $this->assertGuest();
     }
 
-    public function test_inactive_user_cannot_log_in(): void
+    public function test_inactive_user_can_log_in(): void
     {
         $user = User::factory()->create([
             'email' => 'nonaktif@example.test',
@@ -75,15 +75,12 @@ class AuthenticationTest extends TestCase
         ]);
         $user->forceFill(['is_active' => false])->save();
 
-        $this->from(route('login'))
-            ->post(route('login.store'), [
-                'email' => 'nonaktif@example.test',
-                'password' => 'correct-password',
-            ])
-            ->assertRedirect(route('login'))
-            ->assertSessionHasErrors('email');
+        $this->post(route('login.store'), [
+            'email' => 'nonaktif@example.test',
+            'password' => 'correct-password',
+        ])->assertRedirect(route('dashboard'));
 
-        $this->assertGuest();
+        $this->assertAuthenticatedAs($user);
     }
 
     public function test_authenticated_user_can_log_out(): void

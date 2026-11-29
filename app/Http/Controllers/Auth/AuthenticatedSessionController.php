@@ -26,7 +26,6 @@ class AuthenticatedSessionController extends Controller
             'email.email' => 'Masukkan alamat email yang valid.',
             'password.required' => 'Kata sandi wajib diisi.',
         ]);
-        $credentials['is_active'] = true;
 
         if (! Auth::attempt($credentials, $request->boolean('remember'))) {
             throw ValidationException::withMessages([

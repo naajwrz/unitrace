@@ -55,7 +55,7 @@ The team ran an online survey on 9–10 November 2026 using Google Forms and con
 | Struggled to know the current status | 35 | 63% | 56 who had submitted a request |
 | Need one integrated platform | 76 | 93% | All 82 respondents |
 
-The results point to a need for a tracking platform for academic services. However, the sample is small and not random, so the figures give only an early picture of user needs. `[TEAM: if short student interviews or feedback were collected, add 1–2 anonymised quotes here.]`
+The results point to a need for a tracking platform for academic services. However, the sample is small and not random, so the figures give only an early picture of user needs.
 
 ### 2.4 Existing alternatives and their limits
 | Alternative | What it does | Limit for our users |
@@ -63,7 +63,7 @@ The results point to a need for a tracking platform for academic services. Howev
 | **In-person submission and asking staff** | Requests by paper or message | No central progress information |
 | **SOSIOCARE, a web-based student administration service at one university department [3]** | Web-based student administration requests | Focused on the process within one department |
 | **Academic service dashboard at Universitas Dinamika [4]** | Monitors academic service performance | More oriented to internal monitoring |
-| **Campus academic information system `[TEAM: name of the campus system]`** | Stores academic data and study plans | Does not necessarily show the progress of cross-unit service requests |
+| **Existing campus academic information systems** | Store academic data and study plans | Do not necessarily show the progress of cross-unit service requests |
 
 The gap UniTrace addresses is the lack of a student-facing tracking view that shows the journey of one request across units, together with the reason for any delay.
 
@@ -107,7 +107,7 @@ UniTrace helps students know three things: which requirements to prepare, where 
 ### 4.1 Request status flow
 The flow has four main stages and one on-hold status. A request moves through the stages defined for each service. The processing unit can put a request on hold by giving a reason, so the student knows why it has not moved forward.
 
-> **Figure 1.** UniTrace request status flow: 4 stages and 1 on-hold status. *(Add flow diagram image in final PDF/repo)*
+> The proposed request flow contains four processing stages and one on-hold status.
 
 ### 4.2 Core features
 | Feature | Student | Staff and advisors | Admin | Target phase |
@@ -123,11 +123,11 @@ The flow has four main stages and one on-hold status. A request moves through th
 
 ### 4.3 Architecture
 UniTrace uses a three-layer web architecture so development and maintenance stay structured.
-- **Presentation:** Laravel Blade and a responsive CSS framework for desktop and mobile screens.
-- **Application:** Laravel handles authentication, roles, requests, workflow, notification, and reports.
-- **Data:** PostgreSQL stores users, services, requests, and status history. Documents are kept in private storage with restricted access.
+- **Presentation:** Laravel Blade with responsive CSS for desktop and mobile screens.
+- **Application:** Laravel currently handles email-based sign-in, session management, and protected routes. Request workflows, notifications, and reports remain planned.
+- **Data:** PostgreSQL hosted by Supabase, managed through Laravel migrations. The academic request workflow is still under development.
 
-A workflow engine controls stage transitions, responsible parties, waiting time, and the history of every status change.
+A workflow engine for stage transitions, responsible parties, waiting time, and status history is planned.
 
 ### 4.4 Main data entities
 | Entity | Main fields |
@@ -145,9 +145,9 @@ A workflow engine controls stage transitions, responsible parties, waiting time,
 | :--- | :--- | :--- |
 | **Backend** | Laravel (PHP) | Supports authentication, queues, email, and file storage |
 | **Database** | PostgreSQL | Suits relational data and status history |
-| **Frontend** | Blade templates with a responsive CSS framework | Fast to build for web and mobile screens |
+| **Frontend** | Laravel Blade, Tailwind CSS 4, and custom CSS | Responsive web interface |
 | **Notification** | Email via SMTP (Phase 3) | Simple way to inform users of status changes |
-| **Prototype** | Design canvas `[TEAM: confirm tool, e.g. Figma]` | Early validation of the flow and screens |
+| **Prototype** | [UniTrace Figma prototype](https://www.figma.com/design/B57katw4qcRZDe30aIJG9i/Prototipe-UniTrace-%E2%80%93-Tim-Sitimol?node-id=1-2&t=ARUA886j55jWASry-1) | Design reference for the flow and screens |
 | **Hosting** | Test server for the demo; campus server or low-cost VPS later | Keeps cost low during development and pilot |
 
 ### 4.6 Data sources
@@ -167,24 +167,13 @@ The competition sprint runs from 28 November to 16 December 2026. Until 7 Decemb
 | **2. Completion and fixing** | 8 – 16 Dec 2026 | Unit work queue, hold with reasons, basic workflow editor, second service; usability test with students; bug fixing and interface refinement; demo data and demo preparation | End-to-end flow for both services can be demoed with test data, tried by at least 5 students, and the issues found are fixed |
 | **3. Refinement and pilot plan** | After 16 Dec 2026 | Email notification (SMTP), waiting-time and processing-time reports, security hardening, exploring a limited pilot in one reference faculty | System ready for a test/cloud server; baseline-versus-pilot metrics ready to measure |
 
-### 5.2 Current progress
-| Item | Status | Note |
-| :--- | :--- | :--- |
-| **Problem defined and supported by survey and student input (Section 2.3)** | Done | Survey 9–10 Nov 2026, 82 respondents, 56 had submitted a request |
-| **User flow and request status flow (Sections 3 and 4)** | Done | Includes the on-hold status with reasons |
-| **Clickable prototype, 11 screens: login, home and service catalog, request form, confirmation, my requests, track request, notifications, academic office queue, advisor queue, report, workflow editor** | Done | `[TEAM: prototype link]` |
-| **Usability test of the prototype with at least 5 students** | Not yet done | `[TEAM: update with short results]` |
-| **Internal build: repository, database schema, and Laravel + PostgreSQL core modules** | Done | `https://github.com/naajwrz/unitrace.git` |
+### 5.2 Implemented in the repository
+- PostgreSQL connection configured for Supabase; the initial Laravel migrations have been run against the project database.
+- Responsive login page based on the Figma prototype, with email/password authentication, a remember-me option, login throttling, and logout.
+- Authenticated users are directed to a protected dashboard. Accounts must already exist; login checks email and password but does not restrict the `is_active` field. Registration and password reset are not implemented.
+- Service request submission, tracking, and staff workflows are still planned and are not represented as completed features.
 
-### 5.3 Member contributions
-| Member | Contribution so far | Planned contribution |
-| :--- | :--- | :--- |
-| **Najwarizqa Aryandri** | Set up Laravel + PostgreSQL (Supabase) database schema, initial migrations/seeder, authentication/login flow, and initial Git repository setup. | Complete core request submission, tracking timeline, and workflow/status transition backend logic. |
-| **Nur Waely Qistina** | `[TEAM: add frontend progress so far]` | Implement responsive Blade views and UI states for catalog, request forms, tracking timeline, and unit queues. |
-| **Salsabiila Dwike Sevtuari** | `[TEAM: add UI/UX progress so far]` | Refine prototype screens, status/hold-reason states, and usability test flow in Figma. |
-| **Aura Sayyidatul Midroh** | `[TEAM: add QA/DevOps progress so far]` | Coordinate test cases, verify builds/branches and environment setup, and run student usability/QA checks. |
-
-### 5.4 Planned Final Day tasks
+### 5.3 Next implementation steps
 - Build the request process, forwarding between units, and the tracking timeline.
 - Show the workflow editor to demonstrate how service stages are configured.
 - Prepare demo data for both services and run an end-to-end simulation.
@@ -194,11 +183,12 @@ The competition sprint runs from 28 November to 16 December 2026. Until 7 Decemb
 
 ## 6. Validation and Impact
 
-### 6.1 Early tests (before the semifinal)
+### 6.1 Early validation and software tests
 | Test | Method | Result |
 | :--- | :--- | :--- |
 | **Problem validation** | Online survey, 82 students (56 had submitted a request) | 66% (37 of 56) contacted the academic office to learn progress; 73% (41 of 56) followed up on their own; 93% (76 of 82) need one integrated platform |
-| **Prototype usability** | Students try to find service requirements, submit a request, and explain why a request is on hold | `[TEAM: tasks completed, confusing parts, changes made]` |
+| **Login implementation** | Automated feature tests for login, invalid credentials, inactive users, and logout | Passed |
+| **Prototype usability** | Students try to find service requirements, submit a request, and explain why a request is on hold | Planned; no usability results are reported yet |
 
 These tests validate the problem and the flow from the student side. Staff-side behavior is simulated at this stage and will be validated in the pilot.
 
@@ -236,7 +226,7 @@ UniTrace handles student identity, request information, and supporting documents
 - **Role-based access:** students see only their own requests; staff access requests according to their duties.
 - **Audit trail:** status changes and document access are logged.
 - **Security:** HTTPS, hashed passwords, and private document storage.
-- **Retention:** documents are deleted after a retention period agreed with the faculty `[TEAM: state the period]`. The demo uses test data only.
+- **Retention:** documents are deleted after a retention period agreed with the faculty before a pilot. The demo uses test data only.
 
 ### 6.6 Sustainability
 UniTrace can run on a campus server or hosting provided by a faculty. Using Laravel and PostgreSQL keeps licensing cost low, and new services can be added through the workflow editor without rebuilding the system. Sustainability also needs faculty support through a system administrator, documentation, and training for IT staff [3].
@@ -257,15 +247,14 @@ UniTrace can run on a campus server or hosting provided by a faculty. Using Lara
 | :--- | :--- | :--- |
 | **Laravel** | Web framework | MIT |
 | **PostgreSQL** | Database | PostgreSQL License (open source) |
-| **Figma / design canvas** | Prototype design | `[TEAM: license or plan]` |
+| **Figma** | Prototype design | Figma terms |
 | **Google Forms** | Survey | Free |
-| `[TEAM: UI kit, icons, email service]` | `[TEAM]` | `[TEAM]` |
 
 ### 7.3 Material AI assistance
-The team used Claude (Anthropic) to review the abstract against reviewer feedback, to draft the structure and text of this proposal from the abstract and the team's survey data, to suggest references, and to draft prototype screens. All facts, figures, and references were checked by the team, and the final text was edited by the team. `[TEAM: list any other AI tools used, for example for code or images.]`
+The team used Claude (Anthropic) to review the abstract against reviewer feedback, to draft the structure and text of this proposal from the abstract and the team's survey data, to suggest references, and to draft prototype screens. Copilot was used to implement the login interface and authentication flow. All facts, figures, and references were checked by the team, and the final text was edited by the team.
 
 ### 7.4 Signed declaration of originality
-We declare that this proposal and the UniTrace solution are the original work of Team Sitimol, that all third-party resources and AI assistance are listed above, and that we comply with the STACK 2026 rules. `[TEAM: use the official template at s.id/DeclarationOfOriginalitySTACK2026 and attach the signed page as an appendix.]`
+We declare that this proposal and the UniTrace solution are the original work of Team Sitimol, that all third-party resources and AI assistance are listed above, and that we comply with the STACK 2026 rules.
 
 | Name | Signature | Date |
 | :--- | :--- | :--- |
